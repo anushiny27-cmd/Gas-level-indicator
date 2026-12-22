@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gas-yellow: #ffc107;
+  --color-gas-orange: #ff8c00;
+  --color-gas-orange-dark: #e66a00;
+  --color-gas-bg: #fff9e8;
+  --color-gas-card: #ffffff;
+  --color-gas-text: #292929;
+  --color-gas-muted: #665d4d;
+  --color-gas-border: #efe2be;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-gas-bg);
+    color: var(--color-gas-text);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alert-border-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: soft-fade-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-alert-ring {
+  animation: alert-border-pulse 2.2s ease-in-out infinite;
+}
+
+/* Custom warm range slider matching yellow-to-orange theme */
+input[type="range"].gas-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ffc107 0%, #ff8c00 60%, #dc2626 100%);
+  outline: none;
+}
+
+input[type="range"].gas-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #e66a00;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(230, 106, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].gas-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].gas-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #e66a00;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(230, 106, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-alert-ring {
+    animation: none;
+  }
+}
+
+/* Subtle custom scrollbars for data tables */
+.warm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.warm-scroll::-webkit-scrollbar-track {
+  background: #fff6dc;
+  border-radius: 9999px;
+}
+
+.warm-scroll::-webkit-scrollbar-thumb {
+  background: #e6c677;
+  border-radius: 9999px;
+}
+
+.warm-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ff8c00;
+}

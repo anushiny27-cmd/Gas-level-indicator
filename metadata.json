@@ -1,0 +1,6 @@
+{
+  "name": "Smart IoT Gas Monitoring System",
+  "description": "Real-time ESP32 and MQ-2 gas sensor monitoring dashboard connected to ThingSpeak IoT Cloud with live alerts, historical charts, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
